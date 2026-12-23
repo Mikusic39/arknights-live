@@ -61,6 +61,9 @@ function mapUnit(unit: SimSnapshot['board'][number], view: ViewState): Canonical
 
 export function buildCanonicalState(view: ViewState, sim: SimSnapshot): CanonicalState {
   const covenantById = new Map(view.covenants.map((bond) => [bond.id, bond]));
+  const profileBandId = view.mySeat != null
+    ? view.players?.find((player) => player.seat === view.mySeat)?.profile?.initialBandId ?? null
+    : null;
   return {
     meta: {
       gameVersion: view.gameVersion ?? sim.gameVersion,
@@ -71,8 +74,8 @@ export function buildCanonicalState(view: ViewState, sim: SimSnapshot): Canonica
       gold: view.gold ?? sim.funds,
       level: sim.shopLevel,
       price: view.price,
-      strategyId: view.command?.id ?? sim.bandId,
-      bossId: view.boss?.id ?? null,
+      strategyId: sim.bandId ?? profileBandId,
+      bossId: view.boss?.enemyId ?? null,
     },
     units: {
       board: sim.board.map((unit) => mapUnit(unit, view)),
