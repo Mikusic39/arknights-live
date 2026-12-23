@@ -6,6 +6,8 @@ export interface CanonicalMeta {
   mapId: string | null;
   round: number;
   hp: number | null;
+  initialHp: number | null;
+  deployCap: number | null;
   gold: number | null;
   level: number;
   price: number | null;
@@ -22,7 +24,18 @@ export interface CanonicalUnit {
   dir: number | null;
   elite: boolean;
   items: string[];
+  itemElites: boolean[];
   loadout: SimSnapshot['board'][number]['loadout'];
+}
+
+export interface CanonicalSummon {
+  ownerUid: number;
+  ownerChessId: string | null;
+  ownerCharId: string | null;
+  ownerName: string | null;
+  x: number;
+  y: number;
+  dir: number;
 }
 
 export interface CanonicalBond {
@@ -39,8 +52,10 @@ export interface CanonicalState {
     board: CanonicalUnit[];
     bench: CanonicalUnit[];
   };
+  summons: CanonicalSummon[];
   bonds: CanonicalBond[];
   shop: ViewState['shop'];
+  history: SimSnapshot['roundHistory'];
 }
 
 function mapUnit(unit: SimSnapshot['board'][number], view: ViewState): CanonicalUnit {
@@ -55,6 +70,7 @@ function mapUnit(unit: SimSnapshot['board'][number], view: ViewState): Canonical
     dir: unit.dir,
     elite: viewUnit ? Boolean(viewUnit.star) : unit.chessId !== unit.baseChessId,
     items: [...unit.items],
+    itemElites: [...(unit.itemElites ?? [])],
     loadout: unit.loadout,
   };
 }
@@ -71,6 +87,8 @@ export function buildCanonicalState(view: ViewState, sim: SimSnapshot): Canonica
       mapId: view.mapId ?? sim.mapId,
       round: view.round || sim.round,
       hp: view.hp,
+      initialHp: view.maxHp ?? sim.initialHp ?? null,
+      deployCap: view.deployCap ?? sim.deployCap ?? null,
       gold: view.gold ?? sim.funds,
       level: sim.shopLevel,
       price: view.price,
@@ -81,6 +99,7 @@ export function buildCanonicalState(view: ViewState, sim: SimSnapshot): Canonica
       board: sim.board.map((unit) => mapUnit(unit, view)),
       bench: sim.bench.map((unit) => mapUnit(unit, view)),
     },
+    summons: (sim.summons ?? []).map((summon) => ({ ...summon })),
     bonds: sim.bonds.map((bond) => {
       const viewBond = covenantById.get(bond.id);
       return {
@@ -92,5 +111,6 @@ export function buildCanonicalState(view: ViewState, sim: SimSnapshot): Canonica
       };
     }),
     shop: view.shop,
+    history: (sim.roundHistory ?? []).map((entry) => ({ ...entry })),
   };
 }

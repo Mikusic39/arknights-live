@@ -228,6 +228,8 @@ export interface ViewState {
   maxHp: number | null;
   shop: ShopCell[];
   shopSlots: number;
+  /** 当前可部署上限（盟约表尾 maxDeploy；未知为 null） */
+  deployCap: number | null;
   note: string;
   options: string[] | null;
   picked: number | null;
@@ -472,14 +474,30 @@ export interface SimUnitSnapshot {
   dir: number;
   slot?: number;
   items: string[];
+  /** 与 items 平行：该装备是否为精锐/升级版（chess_item_*_b 等） */
+  itemElites: boolean[];
   loadout: ChessOperatorLoadout | null;
 }
 
 export interface SimSummonSnapshot {
+  /** 召唤物/装置与所属干员共用实体号；同一干员可有多个召唤物 */
   ownerUid: number;
+  /** 协议布局 f=3 不携带召唤物自身 chessId；这里给所属干员的身份，供上层按干员资料推断召唤物名称 */
+  ownerChessId: string | null;
+  ownerCharId: string | null;
+  ownerName: string | null;
   x: number;
   y: number;
   dir: number;
+}
+
+export interface SimRoundHistoryEntry {
+  round: number;
+  hp: number | null;
+  maxHp: number | null;
+  kills: number;
+  leaks: number;
+  loss: number;
 }
 
 export interface SimBondSnapshot {
@@ -507,6 +525,10 @@ export interface SimSnapshot {
   hasLoadouts: boolean;
   shopLevel: number;
   funds: number;
+  /** 策略初始总血量（来自 band/command 数据；ViewState.maxHp 同源） */
+  initialHp: number | null;
+  /** 当前可部署上限（盟约表尾 maxDeploy；未知为 null） */
+  deployCap: number | null;
   looseItems: number;
   board: SimUnitSnapshot[];
   bench: SimUnitSnapshot[];
@@ -525,6 +547,8 @@ export interface SimSnapshot {
   roundStats: { refreshes: number; buys: number; sells: number; spent: number; gainedChess: number; arts: number };
   waveActions: Array<{ id: string; count: number; index: number }>;
   actualBattle: { kills: number; leaks: number; loss: number } | null;
+  /** 本局已结算回合的历史（掉血/漏怪/击杀/回合结束血量），供高雅 ShopPolicy 最近 3 回合特征使用 */
+  roundHistory: SimRoundHistoryEntry[];
 }
 
 /**
@@ -700,6 +724,7 @@ const emptyState = (): ViewState => ({
   maxHp: null,
   shop: [],
   shopSlots: 4,
+  deployCap: null,
   note: '',
   options: null,
   picked: null,
@@ -793,12 +818,13 @@ export class LiveEngine {
   private pendingResult: { round: number; kills: number; leaks: number; hpBefore: number | null; at: number } | null = null;
   private lastStepAt = 0;
   private bondIdentifiers: ReadonlySet<number>;
-  private bondSnapshot: { at: number; rows: Map<number, BondState> } | null = null;
+  private bondSnapshot: { at: number; rows: Map<number, BondState>; maxDeploy: number | null } | null = null;
+  private roundHistory: SimRoundHistoryEntry[] = [];
   private teammates = new Map<number, PlayerBoardView>();
   private playerProfiles = new Map<number, PlayerProfileView>();
   private playerLoadouts = new Map<number, ChessOperatorLoadout[]>();
   private playerLoadoutByKey = new Map<number, Map<string, ChessOperatorLoadout>>();
-  private teammateBonds = new Map<number, { at: number; rows: Map<number, BondState> }>();
+  private teammateBonds = new Map<number, { at: number; rows: Map<number, BondState>; maxDeploy: number | null }>();
   private teammateUnits = new Map<number, UnitPos[]>();
   private teammateRosters = new Map<number, { chars: RosterChar[]; items: RosterItem[] }>();
   private seatBounties = new Map<number, Array<{ id: string; startRound: number; untilRound: number }>>();
@@ -958,10 +984,27 @@ export class LiveEngine {
     const looseItems = rawRoster.items.filter((it) => !boundItems.has(it.entityId)).length;
 
     const posByEnt = new Map<number, UnitPos>();
+    const ownerByEnt = new Map(rawRoster.chars.map((c) => [c.entityId, c]));
     const summons: SimSummonSnapshot[] = [];
     for (const u of rawUnits) {
       if (u.f === 3) {
-        if (u.x >= 2 && u.y >= 2) summons.push({ ownerUid: u.e, x: u.x, y: u.y, dir: u.d });
+        if (u.x >= 2 && u.y >= 2) {
+          const owner = ownerByEnt.get(u.e);
+          let ownerChessId: string | null = null;
+          let ownerCharId: string | null = null;
+          let ownerName: string | null = null;
+          if (owner) {
+            ownerChessId = this.data.charIds.get(owner.chess) ?? null;
+            const ownerBase = ownerChessId ? (this.data.upgradeOf.get(ownerChessId) ?? ownerChessId) : null;
+            const ownerLoadout = ownerBase
+              ? (this.playerLoadoutByKey.get(seat)?.get(ownerBase) ?? seatLoadouts.find((e) => e.chessId === ownerBase) ?? null)
+              : null;
+            const ownerResolved = resolveChessIdentity(this.data, owner.chess, ownerLoadout);
+            ownerCharId = ownerLoadout?.charId || ownerResolved.av || this.data.avatars.get(owner.chess) || null;
+            ownerName = ownerResolved.name || null;
+          }
+          summons.push({ ownerUid: u.e, ownerChessId, ownerCharId, ownerName, x: u.x, y: u.y, dir: u.d });
+        }
       } else {
         posByEnt.set(u.e, u);
       }
@@ -980,12 +1023,16 @@ export class LiveEngine {
         ?? (charId ? seatLoadouts.find((e) => e.charId === charId) : undefined)
         ?? null;
       const resolved = resolveChessIdentity(this.data, ch.chess, loadout);
-      const items = ch.equips
+      const equipped = ch.equips
         .map((eid) => {
           const it = itemByEnt.get(eid);
-          return it ? (this.data.itemIds.get(it.chess) ?? '') : '';
+          if (!it) return null;
+          const id = this.data.itemIds.get(it.chess) ?? '';
+          return id ? { id, elite: isGolden(this.data, it.chess) } : null;
         })
-        .filter(Boolean);
+        .filter((entry): entry is { id: string; elite: boolean } => entry !== null);
+      const items = equipped.map((entry) => entry.id);
+      const itemElites = equipped.map((entry) => entry.elite);
       const pos = posByEnt.get(ch.entityId);
       if (pos && pos.x >= 2 && pos.y >= 2) {
         const tk = `${pos.x},${pos.y}`;
@@ -1002,6 +1049,7 @@ export class LiveEngine {
           y: pos.y,
           dir: pos.d,
           items,
+          itemElites,
           loadout: loadout ? { ...loadout, bondList: [...loadout.bondList] } : null,
         });
       } else {
@@ -1018,6 +1066,7 @@ export class LiveEngine {
           dir: 1,
           slot,
           items,
+          itemElites,
           loadout: loadout ? { ...loadout, bondList: [...loadout.bondList] } : null,
         });
       }
@@ -1090,6 +1139,12 @@ export class LiveEngine {
     const extraRec = !isFutureWave ? this.seatExtraEnemies.get(seat) : undefined;
     const hasExtraEnemiesSync = Boolean(extraRec && extraRec.round === round);
     const extraEnemies = hasExtraEnemiesSync ? extraRec!.items.map((e) => ({ ...e })) : [];
+    const initialHp = isSelf
+      ? (this.state.maxHp ?? null)
+      : this.resolveStrategyMeta(null, this.playerProfiles.get(seat)?.initialBandId ?? null).maxHp;
+    const deployCap = isSelf
+      ? this.state.deployCap
+      : (this.teammateBonds.get(seat)?.maxDeploy ?? null);
 
     return {
       gameVersion: this.state.gameVersion,
@@ -1104,6 +1159,8 @@ export class LiveEngine {
       hasLoadouts,
       shopLevel: isSelf ? (this.state.term ?? 1) : (mateView?.term ?? 1),
       funds: isSelf ? (this.state.gold ?? 0) : (mateView?.gold ?? 0),
+      initialHp,
+      deployCap,
       looseItems,
       board,
       bench,
@@ -1124,6 +1181,7 @@ export class LiveEngine {
         : { refreshes: 0, buys: 0, sells: 0, spent: 0, gainedChess: 0, arts: 0 },
       waveActions: waveActions.map((a) => ({ id: a.id, count: a.count, index: a.index })),
       actualBattle: isSelf && !isFutureWave && this.state.battle ? { ...this.state.battle } : null,
+      roundHistory: isSelf ? this.roundHistory.map((entry) => ({ ...entry })) : [],
     };
   }
 
@@ -1386,6 +1444,8 @@ export class LiveEngine {
     this.lastReadyReqAt = 0;
     this.lastReadyReqVal = null;
     this.bondSnapshot = null;
+    this.roundHistory = [];
+    this.state.deployCap = null;
     this.lastServerRoster = null;
     this.attributor.reset();
     this.state.covenantAttribution = null;
@@ -1881,6 +1941,7 @@ export class LiveEngine {
       this.teammateBonds.set(p.seat, {
         at: frame.t,
         rows: new Map(p.table.rows.map((row) => [row.identifier, row])),
+        maxDeploy: p.table.maxDeploy,
       });
       if (syncRound >= 1) {
         const extras = parsePlayerExtraEnemies(frame.data, p.table.end);
@@ -2143,6 +2204,7 @@ export class LiveEngine {
         this.teammateBonds.set(seat, {
           at: frame.t,
           rows: new Map(bondTable.rows.map((row) => [row.identifier, row])),
+          maxDeploy: bondTable.maxDeploy,
         });
         if (this.state.round >= 1) {
           const extras = parsePlayerExtraEnemies(p, bondTable.end);
@@ -2310,6 +2372,7 @@ export class LiveEngine {
       this.teammateBonds.set(snap.seat, {
         at: frame.t,
         rows: new Map(snap.table.rows.map((row) => [row.identifier, row])),
+        maxDeploy: snap.table.maxDeploy,
       });
       if (this.mySeat !== null && snap.seat === this.mySeat) {
         const before = covenantSig(this.state);
@@ -2350,7 +2413,7 @@ export class LiveEngine {
       if (rows.length && this.bondSnapshot) {
         const nextRows = new Map(this.bondSnapshot.rows);
         for (const row of rows) nextRows.set(row.identifier, row);
-        this.bondSnapshot = { at: frame.t, rows: nextRows };
+        this.bondSnapshot = { at: frame.t, rows: nextRows, maxDeploy: this.bondSnapshot.maxDeploy };
         this.refreshCovenants();
         changed = true;
       }
@@ -2364,7 +2427,7 @@ export class LiveEngine {
         if (prev) {
           const nextRows = new Map(prev.rows);
           for (const row of rows) nextRows.set(row.identifier, row);
-          this.teammateBonds.set(seat, { at: frame.t, rows: nextRows });
+          this.teammateBonds.set(seat, { at: frame.t, rows: nextRows, maxDeploy: prev.maxDeploy });
           changed = true;
         }
       }
@@ -2393,7 +2456,8 @@ export class LiveEngine {
 
   private applyBondTable(table: BondTable | null, at: number): void {
     if (!table) return;
-    this.bondSnapshot = { at, rows: new Map(table.rows.map((row) => [row.identifier, row])) };
+    this.bondSnapshot = { at, rows: new Map(table.rows.map((row) => [row.identifier, row])), maxDeploy: table.maxDeploy };
+    if (table.maxDeploy != null) this.state.deployCap = table.maxDeploy;
     this.refreshCovenants();
     if (this.state.players.length) this.syncPlayers();
   }
@@ -2569,6 +2633,7 @@ export class LiveEngine {
     if (fin?.newlySettled) this.emitAssistSettlement(out, at, fin.view);
     // 结果快照仍属于上一回合，并保留上一回合的阵容和盟约。
     this.settleResult(out, at, hp);
+    this.recordRoundResult(this.state.round, this.state.hp, this.state.battle);
     this.round = round;
     this.state.round = round;
     this.viewSeat = null;
@@ -2603,6 +2668,29 @@ export class LiveEngine {
     this.emit(out, at, 'start', `第 ${this.state.round} 回合 · ${phaseName(this.state.phase)}`, detail);
   }
 
+  private recordRoundResult(
+    round: number,
+    hp: number | null,
+    battle: { kills: number; leaks: number; loss: number } | null,
+  ): void {
+    if (!round || !battle) return;
+    const entry: SimRoundHistoryEntry = {
+      round,
+      hp,
+      maxHp: this.state.maxHp ?? null,
+      kills: battle.kills,
+      leaks: battle.leaks,
+      loss: battle.loss,
+    };
+    const index = this.roundHistory.findIndex((item) => item.round === round);
+    if (index >= 0) this.roundHistory[index] = entry;
+    else {
+      this.roundHistory.push(entry);
+      this.roundHistory.sort((a, b) => a.round - b.round);
+      if (this.roundHistory.length > 30) this.roundHistory.shift();
+    }
+  }
+
   /** 协防结束、生命落定后补出「作战结果」（掉血这时才算数） */
   private settleResult(out: Step[], at: number, hpFinal: number | null): void {
     const pr = this.pendingResult;
@@ -2613,6 +2701,7 @@ export class LiveEngine {
     this.state.phase = 'result';
     this.state.hp = hpFinal;
     this.state.battle = { kills: pr.kills, leaks: pr.leaks, loss };
+    this.recordRoundResult(pr.round, hpFinal, this.state.battle);
     this.emit(out, at, 'result', `第 ${pr.round} 回合 · 作战结果`,
       `击杀 ${pr.kills} · 漏怪 ${pr.leaks} · 掉血 ${loss}（协防后）`);
   }

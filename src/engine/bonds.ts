@@ -13,6 +13,8 @@ export interface BondTable {
   start: number;
   end: number;
   rows: BondState[];
+  /** 302/306/354 盟约表末尾 `[00 00 maxDeploy][u16 extraCount]` 的可部署上限；379/328 等无此尾段时为 null */
+  maxDeploy: number | null;
 }
 
 export interface PlayerBondTable {
@@ -44,7 +46,8 @@ export function parseBondTable(payload: Buffer, start: number, identifiers: Read
     seen.add(identifier);
     rows.push({ identifier, stackCount: payload.readUInt16BE(at + 1), charCount: payload[at + 6], active: payload[at] === 1 });
   }
-  return { start, end, rows };
+  const maxDeploy = parsePlayerExtraEnemies(payload, end) !== null ? payload[end + 2] : null;
+  return { start, end, rows, maxDeploy };
 }
 
 export interface CountedRosterChar {
