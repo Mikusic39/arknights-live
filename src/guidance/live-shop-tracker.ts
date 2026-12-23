@@ -353,6 +353,16 @@ export class LiveShopTracker {
     this.equipmentSlot = knownItem ? knownItem.i : null;
   }
 
+  /** 当前可见货架是否仍与影子商店一致（用于判断刷新后的新货架是否已到达）。 */
+  private shopMatchesSlots(shop: readonly ShopCell[]): boolean {
+    const present = [...this.slots.values()].filter((slot) => slot.present && !slot.bought);
+    if (present.length !== shop.length) return false;
+    return shop.every((cell) => {
+      const slot = this.slots.get(cell.i);
+      return Boolean(slot && slot.present && !slot.bought && sameCard(slot, slotFromCell(cell)));
+    });
+  }
+
   private syncFinal(view: ViewState): void {
     if (view.round !== this.round) this.beginRound(view.round, false);
     this.updateBasics(view);
@@ -364,10 +374,13 @@ export class LiveShopTracker {
     const visible = new Map(view.shop.map((cell) => [cell.i, cell]));
 
     if (this.refreshPending) {
-      this.refreshPending = false;
-      this.slots.clear();
-      this.equipmentSlot = null;
-      for (const cell of view.shop) this.slots.set(cell.i, slotFromCell(cell));
+      // 刷新请求与服务器新货架可能不在同一帧：旧货架原样复读时继续等待，不误判为异常。
+      if (!this.shopMatchesSlots(view.shop)) {
+        this.refreshPending = false;
+        this.slots.clear();
+        this.equipmentSlot = null;
+        for (const cell of view.shop) this.slots.set(cell.i, slotFromCell(cell));
+      }
     } else {
       for (const cell of view.shop) {
         const existing = this.slots.get(cell.i);

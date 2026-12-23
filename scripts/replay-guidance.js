@@ -176,8 +176,13 @@ function main() {
 
   const trackerRounds = [...trackerByRound.values()].sort((a, b) => a.round - b.round);
   const canonicalRoundSet = new Set(rounds.keys());
-  if (trackerRounds.some((r) => r.round > 1 && !r.roundActionsComplete)) {
-    warnings.push('R2+ roundActionsComplete=false：需对照高雅 CountShop 校准 LiveShopTracker 的异常判定');
+  const incompleteWithoutComplex = trackerRounds.filter(
+    (r) => r.round > 1 && !r.roundActionsComplete && r.merges === 0 && r.picks === 0,
+  );
+  if (incompleteWithoutComplex.length > 0) {
+    warnings.push(
+      `R2+ 存在无合成/三选一却 roundActionsComplete=false 的回合（${incompleteWithoutComplex.map((r) => `R${r.round}`).join('、')}）：需对照高雅 CountShop 校准`,
+    );
   }
   if (trackerRounds.some((r) => !canonicalRoundSet.has(r.round))) {
     warnings.push('部分回合无 Canonical 样本：buildSimSnapshot 仅支持普通回合（R1–R13）');

@@ -188,6 +188,23 @@ function makeStep(kind, state, detail = '') {
   assert.equal(snap.slots.length, 6);
 }
 
+// 刷新后新货架晚一帧到达：等待期间不误判异常，完整性保持
+{
+  const tracker = new LiveShopTracker();
+  const startView = makeView();
+  tracker.observe(startView, [makeStep('start', startView)]);
+  // 刷新 Step 与旧货架同帧
+  let snap = tracker.observe(startView, [makeStep('refresh', startView, '-1 金')]);
+  assert.equal(snap.refreshes, 1);
+  assert.equal(snap.roundActionsComplete, true);
+  // 下一帧无 Step，服务器返回新货架
+  const nextView = makeView({ shop: makeShop('B'), gold: 29 });
+  snap = tracker.observe(nextView);
+  assert.equal(snap.roundActionsComplete, true);
+  assert.equal(snap.slots[1].name, 'B干员1');
+  assert.equal(snap.slots[1].bought, false);
+}
+
 // 无对应动作的货架变化：撤销完整性
 {
   const tracker = new LiveShopTracker();
