@@ -125,7 +125,8 @@ function main() {
       if (!r.ok) uniqPush(unknown.strategies, meta.strategyId);
     }
     for (const unit of [...canonical.units.board, ...canonical.units.bench]) {
-      if (!registry.operatorByCharId(unit.charId).ok) uniqPush(unknown.operators, unit.charId);
+      const operatorResult = registry.operatorByChessIdentity(unit.charId, unit.chessId);
+      if (!operatorResult.ok) uniqPush(unknown.operators, `${unit.charId}@${unit.chessId}`);
       if (unit.items.length !== unit.itemElites.length) {
         warnings.push(`R${round} uid=${unit.uid} items/itemElites 长度不一致`);
       }

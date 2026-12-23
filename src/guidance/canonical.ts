@@ -17,6 +17,7 @@ export interface CanonicalMeta {
 
 export interface CanonicalUnit {
   uid: number;
+  chessId: string;
   charId: string;
   name: string;
   x: number | null;
@@ -63,6 +64,7 @@ function mapUnit(unit: SimSnapshot['board'][number], view: ViewState): Canonical
     ?? view.bench.find((candidate) => candidate.id === unit.uid);
   return {
     uid: unit.uid,
+    chessId: unit.chessId,
     charId: unit.charId,
     name: unit.name,
     x: unit.x,
@@ -80,6 +82,7 @@ export function buildCanonicalState(view: ViewState, sim: SimSnapshot): Canonica
   const profileBandId = view.mySeat != null
     ? view.players?.find((player) => player.seat === view.mySeat)?.profile?.initialBandId ?? null
     : null;
+  const plannedBossId = view.plannedBosses?.normal?.enemyId ?? view.plannedBosses?.hidden?.enemyId ?? null;
   return {
     meta: {
       gameVersion: view.gameVersion ?? sim.gameVersion,
@@ -93,7 +96,7 @@ export function buildCanonicalState(view: ViewState, sim: SimSnapshot): Canonica
       level: sim.shopLevel,
       price: view.price,
       strategyId: sim.bandId ?? profileBandId,
-      bossId: view.boss?.enemyId ?? null,
+      bossId: view.boss?.enemyId ?? plannedBossId,
     },
     units: {
       board: sim.board.map((unit) => mapUnit(unit, view)),

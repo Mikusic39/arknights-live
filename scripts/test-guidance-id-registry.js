@@ -8,6 +8,11 @@ assert.equal(registry.operatorByChessId(base.value.chessId).value.charId, base.v
 assert.equal(registry.operatorByChessId(base.value.identifier).value.charId, base.value.charId);
 assert.equal(registry.operatorByChessId(String(base.value.identifier)).value.charId, base.value.charId);
 assert.equal(registry.operatorByCharId('char_missing').ok, false);
+assert.equal(registry.operatorByChessIdentity('char_615_acspec', 'chess_char_5_19_a').value.charId, 'char_322_lmlee');
+assert.equal(registry.operatorByChessIdentity('char_615_acspec', 'chess_char_4_05_b').value.charId, 'char_400_weedy');
+for (const id of ['char_615_acspec', 'char_499_kaitou', 'constructor']) {
+  assert.equal(registry.operatorByChessIdentity(id, 'chess_char_1_14_a').ok, false);
+}
 
 const item = registry.itemByChessId('chess_item_1_01_e_a');
 assert.equal(item.ok, true);

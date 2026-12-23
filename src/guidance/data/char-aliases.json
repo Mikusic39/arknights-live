@@ -1,0 +1,706 @@
+{
+  "source": {
+    "repository": "https://github.com/c-x-b/arknights-live",
+    "commit": "dbead865e3519333b5e09c406eb3b76e05198512",
+    "file": "data/chess-id-map.zh_CN.json",
+    "rule": "backupCharId is a protocol/runtime alias; resolve only with chessId because one alias may represent multiple canonical charIds."
+  },
+  "aliases": {
+    "char_612_accast": [
+      {
+        "chessId": "chess_char_4_01_a",
+        "charId": "char_4046_ebnhlz",
+        "name": "黑键"
+      },
+      {
+        "chessId": "chess_char_4_01_b",
+        "charId": "char_4046_ebnhlz",
+        "name": "黑键"
+      },
+      {
+        "chessId": "chess_char_3_02_a",
+        "charId": "char_426_billro",
+        "name": "卡涅利安"
+      },
+      {
+        "chessId": "chess_char_3_02_b",
+        "charId": "char_426_billro",
+        "name": "卡涅利安"
+      },
+      {
+        "chessId": "chess_char_5_07_a",
+        "charId": "char_1046_sbell2",
+        "name": "圣聆初雪"
+      },
+      {
+        "chessId": "chess_char_5_07_b",
+        "charId": "char_1046_sbell2",
+        "name": "圣聆初雪"
+      },
+      {
+        "chessId": "chess_char_6_06_a",
+        "charId": "char_1038_whitw2",
+        "name": "荒芜拉普兰德"
+      },
+      {
+        "chessId": "chess_char_6_06_b",
+        "charId": "char_1038_whitw2",
+        "name": "荒芜拉普兰德"
+      },
+      {
+        "chessId": "chess_char_6_08_a",
+        "charId": "char_4133_logos",
+        "name": "逻各斯"
+      },
+      {
+        "chessId": "chess_char_6_08_b",
+        "charId": "char_4133_logos",
+        "name": "逻各斯"
+      },
+      {
+        "chessId": "chess_char_4_18_a",
+        "charId": "char_4027_heyak",
+        "name": "霍尔海雅"
+      },
+      {
+        "chessId": "chess_char_4_18_b",
+        "charId": "char_4027_heyak",
+        "name": "霍尔海雅"
+      },
+      {
+        "chessId": "chess_char_4_24_a",
+        "charId": "char_472_pasngr",
+        "name": "异客"
+      },
+      {
+        "chessId": "chess_char_4_24_b",
+        "charId": "char_472_pasngr",
+        "name": "异客"
+      },
+      {
+        "chessId": "chess_char_6_17_a",
+        "charId": "char_2015_dusk",
+        "name": "夕"
+      },
+      {
+        "chessId": "chess_char_6_17_b",
+        "charId": "char_2015_dusk",
+        "name": "夕"
+      }
+    ],
+    "char_604_ccast": [
+      {
+        "chessId": "chess_char_4_02_a",
+        "charId": "char_180_amgoat",
+        "name": "艾雅法拉"
+      },
+      {
+        "chessId": "chess_char_4_02_b",
+        "charId": "char_180_amgoat",
+        "name": "艾雅法拉"
+      },
+      {
+        "chessId": "chess_char_6_02_a",
+        "charId": "char_1040_blaze2",
+        "name": "烛煌"
+      },
+      {
+        "chessId": "chess_char_6_02_b",
+        "charId": "char_1040_blaze2",
+        "name": "烛煌"
+      },
+      {
+        "chessId": "chess_char_6_09_a",
+        "charId": "char_4204_mantra",
+        "name": "真言"
+      },
+      {
+        "chessId": "chess_char_6_09_b",
+        "charId": "char_4204_mantra",
+        "name": "真言"
+      },
+      {
+        "chessId": "chess_char_6_10_a",
+        "charId": "char_4146_nymph",
+        "name": "妮芙"
+      },
+      {
+        "chessId": "chess_char_6_10_b",
+        "charId": "char_4146_nymph",
+        "name": "妮芙"
+      }
+    ],
+    "char_613_acmedc": [
+      {
+        "chessId": "chess_char_5_01_a",
+        "charId": "char_1016_agoat2",
+        "name": "纯烬艾雅法拉"
+      },
+      {
+        "chessId": "chess_char_5_01_b",
+        "charId": "char_1016_agoat2",
+        "name": "纯烬艾雅法拉"
+      },
+      {
+        "chessId": "chess_char_4_22_a",
+        "charId": "char_179_cgbird",
+        "name": "夜莺"
+      },
+      {
+        "chessId": "chess_char_4_22_b",
+        "charId": "char_179_cgbird",
+        "name": "夜莺"
+      },
+      {
+        "chessId": "chess_char_5_20_a",
+        "charId": "char_4179_monstr",
+        "name": "Mon3tr"
+      },
+      {
+        "chessId": "chess_char_5_20_b",
+        "charId": "char_4179_monstr",
+        "name": "Mon3tr"
+      }
+    ],
+    "char_601_cguard": [
+      {
+        "chessId": "chess_char_4_03_a",
+        "charId": "char_188_helage",
+        "name": "赫拉格"
+      },
+      {
+        "chessId": "chess_char_4_03_b",
+        "charId": "char_188_helage",
+        "name": "赫拉格"
+      },
+      {
+        "chessId": "chess_char_5_03_a",
+        "charId": "char_4009_irene",
+        "name": "艾丽妮"
+      },
+      {
+        "chessId": "chess_char_5_03_b",
+        "charId": "char_4009_irene",
+        "name": "艾丽妮"
+      },
+      {
+        "chessId": "chess_char_5_10_a",
+        "charId": "char_4145_ulpia",
+        "name": "乌尔比安"
+      },
+      {
+        "chessId": "chess_char_5_10_b",
+        "charId": "char_4145_ulpia",
+        "name": "乌尔比安"
+      },
+      {
+        "chessId": "chess_char_6_05_a",
+        "charId": "char_1014_nearl2",
+        "name": "耀骑士临光"
+      },
+      {
+        "chessId": "chess_char_6_05_b",
+        "charId": "char_1014_nearl2",
+        "name": "耀骑士临光"
+      },
+      {
+        "chessId": "chess_char_4_19_a",
+        "charId": "char_264_f12yin",
+        "name": "山"
+      },
+      {
+        "chessId": "chess_char_4_19_b",
+        "charId": "char_264_f12yin",
+        "name": "山"
+      }
+    ],
+    "char_617_sharp2": [
+      {
+        "chessId": "chess_char_5_02_a",
+        "charId": "char_1051_headb2",
+        "name": "怒潮凛冬"
+      },
+      {
+        "chessId": "chess_char_5_02_b",
+        "charId": "char_1051_headb2",
+        "name": "怒潮凛冬"
+      },
+      {
+        "chessId": "chess_char_5_04_a",
+        "charId": "char_293_thorns",
+        "name": "棘刺"
+      },
+      {
+        "chessId": "chess_char_5_04_b",
+        "charId": "char_293_thorns",
+        "name": "棘刺"
+      },
+      {
+        "chessId": "chess_char_6_04_a",
+        "charId": "char_4231_clemnt",
+        "name": "克莱门莎"
+      },
+      {
+        "chessId": "chess_char_6_04_b",
+        "charId": "char_4231_clemnt",
+        "name": "克莱门莎"
+      },
+      {
+        "chessId": "chess_char_4_13_a",
+        "charId": "char_4064_mlynar",
+        "name": "玛恩纳"
+      },
+      {
+        "chessId": "chess_char_4_13_b",
+        "charId": "char_4064_mlynar",
+        "name": "玛恩纳"
+      },
+      {
+        "chessId": "chess_char_5_14_a",
+        "charId": "char_1019_siege2",
+        "name": "维娜·维多利亚"
+      },
+      {
+        "chessId": "chess_char_5_14_b",
+        "charId": "char_1019_siege2",
+        "name": "维娜·维多利亚"
+      }
+    ],
+    "char_615_acspec": [
+      {
+        "chessId": "chess_char_4_05_a",
+        "charId": "char_400_weedy",
+        "name": "温蒂"
+      },
+      {
+        "chessId": "chess_char_4_05_b",
+        "charId": "char_400_weedy",
+        "name": "温蒂"
+      },
+      {
+        "chessId": "chess_char_6_01_a",
+        "charId": "char_1039_thorn2",
+        "name": "引星棘刺"
+      },
+      {
+        "chessId": "chess_char_6_01_b",
+        "charId": "char_1039_thorn2",
+        "name": "引星棘刺"
+      },
+      {
+        "chessId": "chess_char_4_10_a",
+        "charId": "char_1023_ghost2",
+        "name": "归溟幽灵鲨"
+      },
+      {
+        "chessId": "chess_char_4_10_b",
+        "charId": "char_1023_ghost2",
+        "name": "归溟幽灵鲨"
+      },
+      {
+        "chessId": "chess_char_4_11_a",
+        "charId": "char_437_mizuki",
+        "name": "水月"
+      },
+      {
+        "chessId": "chess_char_4_11_b",
+        "charId": "char_437_mizuki",
+        "name": "水月"
+      },
+      {
+        "chessId": "chess_char_5_19_a",
+        "charId": "char_322_lmlee",
+        "name": "老鲤"
+      },
+      {
+        "chessId": "chess_char_5_19_b",
+        "charId": "char_322_lmlee",
+        "name": "老鲤"
+      }
+    ],
+    "char_610_acfend": [
+      {
+        "chessId": "chess_char_4_07_a",
+        "charId": "char_2026_yu",
+        "name": "余"
+      },
+      {
+        "chessId": "chess_char_4_07_b",
+        "charId": "char_2026_yu",
+        "name": "余"
+      },
+      {
+        "chessId": "chess_char_5_05_a",
+        "charId": "char_2025_shu",
+        "name": "黍"
+      },
+      {
+        "chessId": "chess_char_5_05_b",
+        "charId": "char_2025_shu",
+        "name": "黍"
+      },
+      {
+        "chessId": "chess_char_4_14_a",
+        "charId": "char_1034_jesca2",
+        "name": "涤火杰西卡"
+      },
+      {
+        "chessId": "chess_char_4_14_b",
+        "charId": "char_1034_jesca2",
+        "name": "涤火杰西卡"
+      },
+      {
+        "chessId": "chess_char_4_16_a",
+        "charId": "char_4065_judge",
+        "name": "斥罪"
+      },
+      {
+        "chessId": "chess_char_4_16_b",
+        "charId": "char_4065_judge",
+        "name": "斥罪"
+      },
+      {
+        "chessId": "chess_char_5_17_a",
+        "charId": "char_202_demkni",
+        "name": "塞雷娅"
+      },
+      {
+        "chessId": "chess_char_5_17_b",
+        "charId": "char_202_demkni",
+        "name": "塞雷娅"
+      },
+      {
+        "chessId": "chess_char_6_20_a",
+        "charId": "char_485_pallas",
+        "name": "帕拉斯"
+      },
+      {
+        "chessId": "chess_char_6_20_b",
+        "charId": "char_485_pallas",
+        "name": "帕拉斯"
+      }
+    ],
+    "char_609_acguad": [
+      {
+        "chessId": "chess_char_4_08_a",
+        "charId": "char_416_zumama",
+        "name": "森蚺"
+      },
+      {
+        "chessId": "chess_char_4_08_b",
+        "charId": "char_416_zumama",
+        "name": "森蚺"
+      },
+      {
+        "chessId": "chess_char_5_06_a",
+        "charId": "char_4058_pepe",
+        "name": "佩佩"
+      },
+      {
+        "chessId": "chess_char_5_06_b",
+        "charId": "char_4058_pepe",
+        "name": "佩佩"
+      },
+      {
+        "chessId": "chess_char_3_11_a",
+        "charId": "char_263_skadi",
+        "name": "斯卡蒂"
+      },
+      {
+        "chessId": "chess_char_3_11_b",
+        "charId": "char_263_skadi",
+        "name": "斯卡蒂"
+      },
+      {
+        "chessId": "chess_char_5_13_a",
+        "charId": "char_4037_demetr",
+        "name": "贝洛内"
+      },
+      {
+        "chessId": "chess_char_5_13_b",
+        "charId": "char_4037_demetr",
+        "name": "贝洛内"
+      },
+      {
+        "chessId": "chess_char_5_16_a",
+        "charId": "char_4010_etlchi",
+        "name": "隐德来希"
+      },
+      {
+        "chessId": "chess_char_5_16_b",
+        "charId": "char_4010_etlchi",
+        "name": "隐德来希"
+      },
+      {
+        "chessId": "chess_char_6_13_a",
+        "charId": "char_350_surtr",
+        "name": "史尔特尔"
+      },
+      {
+        "chessId": "chess_char_6_13_b",
+        "charId": "char_350_surtr",
+        "name": "史尔特尔"
+      },
+      {
+        "chessId": "chess_char_6_14_a",
+        "charId": "char_4116_blkkgt",
+        "name": "锏"
+      },
+      {
+        "chessId": "chess_char_6_14_b",
+        "charId": "char_4116_blkkgt",
+        "name": "锏"
+      },
+      {
+        "chessId": "chess_char_4_21_a",
+        "charId": "char_4088_hodrer",
+        "name": "赫德雷"
+      },
+      {
+        "chessId": "chess_char_4_21_b",
+        "charId": "char_4088_hodrer",
+        "name": "赫德雷"
+      },
+      {
+        "chessId": "chess_char_4_23_a",
+        "charId": "char_4082_qiubai",
+        "name": "仇白"
+      },
+      {
+        "chessId": "chess_char_4_23_b",
+        "charId": "char_4082_qiubai",
+        "name": "仇白"
+      },
+      {
+        "chessId": "chess_char_6_16_a",
+        "charId": "char_4247_oxi",
+        "name": "塔露拉"
+      },
+      {
+        "chessId": "chess_char_6_16_b",
+        "charId": "char_4247_oxi",
+        "name": "塔露拉"
+      }
+    ],
+    "char_614_acsupo": [
+      {
+        "chessId": "chess_char_4_09_a",
+        "charId": "char_206_gnosis",
+        "name": "灵知"
+      },
+      {
+        "chessId": "chess_char_4_09_b",
+        "charId": "char_206_gnosis",
+        "name": "灵知"
+      },
+      {
+        "chessId": "chess_char_6_03_a",
+        "charId": "char_1012_skadi2",
+        "name": "浊心斯卡蒂"
+      },
+      {
+        "chessId": "chess_char_6_03_b",
+        "charId": "char_1012_skadi2",
+        "name": "浊心斯卡蒂"
+      },
+      {
+        "chessId": "chess_char_5_12_a",
+        "charId": "char_358_lisa",
+        "name": "铃兰"
+      },
+      {
+        "chessId": "chess_char_5_12_b",
+        "charId": "char_358_lisa",
+        "name": "铃兰"
+      },
+      {
+        "chessId": "chess_char_4_15_a",
+        "charId": "char_4072_ironmn",
+        "name": "白铁"
+      },
+      {
+        "chessId": "chess_char_4_15_b",
+        "charId": "char_4072_ironmn",
+        "name": "白铁"
+      },
+      {
+        "chessId": "chess_char_6_07_a",
+        "charId": "char_1042_phatm2",
+        "name": "酒神"
+      },
+      {
+        "chessId": "chess_char_6_07_b",
+        "charId": "char_1042_phatm2",
+        "name": "酒神"
+      },
+      {
+        "chessId": "chess_char_6_11_a",
+        "charId": "char_4202_haruka",
+        "name": "遥"
+      },
+      {
+        "chessId": "chess_char_6_11_b",
+        "charId": "char_4202_haruka",
+        "name": "遥"
+      },
+      {
+        "chessId": "chess_char_4_25_a",
+        "charId": "char_291_aglina",
+        "name": "安洁莉娜"
+      },
+      {
+        "chessId": "chess_char_4_25_b",
+        "charId": "char_291_aglina",
+        "name": "安洁莉娜"
+      }
+    ],
+    "char_608_acpion": [
+      {
+        "chessId": "chess_char_5_08_a",
+        "charId": "char_1045_svash2",
+        "name": "凛御银灰"
+      },
+      {
+        "chessId": "chess_char_5_08_b",
+        "charId": "char_1045_svash2",
+        "name": "凛御银灰"
+      },
+      {
+        "chessId": "chess_char_5_11_a",
+        "charId": "char_4098_vvana",
+        "name": "薇薇安娜"
+      },
+      {
+        "chessId": "chess_char_5_11_b",
+        "charId": "char_4098_vvana",
+        "name": "薇薇安娜"
+      },
+      {
+        "chessId": "chess_char_3_13_a",
+        "charId": "char_4026_vulpis",
+        "name": "忍冬"
+      },
+      {
+        "chessId": "chess_char_3_13_b",
+        "charId": "char_4026_vulpis",
+        "name": "忍冬"
+      },
+      {
+        "chessId": "chess_char_5_21_a",
+        "charId": "char_4228_closur",
+        "name": "可露希尔"
+      },
+      {
+        "chessId": "chess_char_5_21_b",
+        "charId": "char_4228_closur",
+        "name": "可露希尔"
+      },
+      {
+        "chessId": "chess_char_6_19_a",
+        "charId": "char_249_mlyss",
+        "name": "缪尔赛思"
+      },
+      {
+        "chessId": "chess_char_6_19_b",
+        "charId": "char_249_mlyss",
+        "name": "缪尔赛思"
+      }
+    ],
+    "char_602_cdfend": [
+      {
+        "chessId": "chess_char_3_12_a",
+        "charId": "char_423_blemsh",
+        "name": "瑕光"
+      },
+      {
+        "chessId": "chess_char_3_12_b",
+        "charId": "char_423_blemsh",
+        "name": "瑕光"
+      }
+    ],
+    "char_611_acnipe": [
+      {
+        "chessId": "chess_char_4_12_a",
+        "charId": "char_430_fartth",
+        "name": "远牙"
+      },
+      {
+        "chessId": "chess_char_4_12_b",
+        "charId": "char_430_fartth",
+        "name": "远牙"
+      },
+      {
+        "chessId": "chess_char_3_16_a",
+        "charId": "char_332_archet",
+        "name": "空弦"
+      },
+      {
+        "chessId": "chess_char_3_16_b",
+        "charId": "char_332_archet",
+        "name": "空弦"
+      },
+      {
+        "chessId": "chess_char_5_15_a",
+        "charId": "char_391_rosmon",
+        "name": "迷迭香"
+      },
+      {
+        "chessId": "chess_char_5_15_b",
+        "charId": "char_391_rosmon",
+        "name": "迷迭香"
+      },
+      {
+        "chessId": "chess_char_4_17_a",
+        "charId": "char_113_cqbw",
+        "name": "W"
+      },
+      {
+        "chessId": "chess_char_4_17_b",
+        "charId": "char_113_cqbw",
+        "name": "W"
+      },
+      {
+        "chessId": "chess_char_5_23_a",
+        "charId": "char_4055_bgsnow",
+        "name": "鸿雪"
+      },
+      {
+        "chessId": "chess_char_5_23_b",
+        "charId": "char_4055_bgsnow",
+        "name": "鸿雪"
+      },
+      {
+        "chessId": "chess_char_5_25_a",
+        "charId": "char_4244_tocka",
+        "name": "冻河"
+      },
+      {
+        "chessId": "chess_char_5_25_b",
+        "charId": "char_4244_tocka",
+        "name": "冻河"
+      },
+      {
+        "chessId": "chess_char_6_18_a",
+        "charId": "char_4193_lemuen",
+        "name": "蕾缪安"
+      },
+      {
+        "chessId": "chess_char_6_18_b",
+        "charId": "char_4193_lemuen",
+        "name": "蕾缪安"
+      }
+    ],
+    "char_600_cpione": [
+      {
+        "chessId": "chess_char_5_24_a",
+        "charId": "char_420_flamtl",
+        "name": "焰尾"
+      },
+      {
+        "chessId": "chess_char_5_24_b",
+        "charId": "char_420_flamtl",
+        "name": "焰尾"
+      }
+    ]
+  }
+}

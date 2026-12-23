@@ -26,7 +26,7 @@ assert.deepEqual(actual.meta, {
   hp: 17, initialHp: 30, deployCap: 9, gold: 23, level: 4, price: 2, strategyId: 'band_amiya', bossId: 'enemy_boss_1',
 });
 assert.deepEqual(actual.units.board[0], {
-  uid: 101, charId: 'char_amiya', name: '阿米娅', x: 2, y: 4, dir: 1,
+  uid: 101, chessId: 'chess_amiya_elite', charId: 'char_amiya', name: '阿米娅', x: 2, y: 4, dir: 1,
   elite: true, items: ['item_a'], itemElites: [true], loadout: null,
 });
 assert.equal(actual.units.bench[0].uid, 202);
@@ -34,4 +34,7 @@ assert.deepEqual(actual.summons, sim.summons);
 assert.deepEqual(actual.history, sim.roundHistory);
 assert.deepEqual(actual.bonds, [{ id: 'samiShip', count: 3, tier: 2, layers: 5, active: true }]);
 assert.strictEqual(actual.shop, view.shop);
+const plannedBosses = { normal: { enemyId: 'enemy_normal' }, hidden: { enemyId: 'enemy_hidden' } };
+assert.equal(buildCanonicalState({ ...view, boss: null, plannedBosses }, sim).meta.bossId, 'enemy_normal');
+assert.equal(buildCanonicalState({ ...view, plannedBosses }, sim).meta.bossId, view.boss.enemyId);
 console.log('PASS canonical state mapping');

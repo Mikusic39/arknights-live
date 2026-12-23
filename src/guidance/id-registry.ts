@@ -1,4 +1,5 @@
 import table from './data/id-registry.json';
+import aliases from './data/char-aliases.json';
 
 export interface RegistryDiagnostic {
   code: 'unknown-id' | 'duplicate-id' | 'invalid-format' | 'unsupported-mode' | 'unsupported-version' | 'unmapped';
@@ -104,6 +105,19 @@ export function operatorByCharId(charId: string): RegistryResult<OperatorId> {
   return operatorByChar.get(charId) ? found(operatorByChar.get(charId)!) : missing(charId, '干员');
 }
 
+/** Resolve a protocol backupCharId only with its chess key; aliases are intentionally ambiguous alone. */
+export function operatorByChessIdentity(charId: string, chessId: string): RegistryResult<OperatorId> {
+  const direct = operatorByChess.get(chessId);
+  if (direct && direct.charId === charId) return found(direct);
+  if (direct && Object.hasOwn(aliases.aliases, charId)) {
+    const entries = aliases.aliases[charId as keyof typeof aliases.aliases];
+    if (entries.some(entry => entry.chessId === chessId && entry.charId === direct.charId)) return found(direct);
+  }
+  // DIY keys have no fixed operator. Never silently accept contradictory preset identities.
+  if (!direct && /^chess_char_[56]_diy[1-6]_[ab]$/.test(chessId)) return operatorByCharId(charId);
+  return missing(`${charId}@${chessId}`, '干员棋子');
+}
+
 export function operatorByChessId(chessId: string | number): RegistryResult<OperatorId> {
   const numeric = typeof chessId === 'number' ? chessId : /^\d+$/.test(chessId) ? Number(chessId) : null;
   const value = numeric !== null ? operatorByIdentifier.get(numeric) : operatorByChess.get(String(chessId));
@@ -193,7 +207,7 @@ export function coverage(): RegistryCoverage {
 }
 
 export function createIdRegistry() {
-  return { operatorByCharId, operatorByChessId, itemByChessId, itemByItemId, covenantToGaoya, covenantToCanonical, toGaoyaMapId, toCanonicalMapId, bossToGaoya, enemyToGaoya, strategyToGaoya, dataVersionFromGameVersion, canUseShopPolicy, getMissing, coverage, parseEliteSuffix };
+  return { operatorByCharId, operatorByChessIdentity, operatorByChessId, itemByChessId, itemByItemId, covenantToGaoya, covenantToCanonical, toGaoyaMapId, toCanonicalMapId, bossToGaoya, enemyToGaoya, strategyToGaoya, dataVersionFromGameVersion, canUseShopPolicy, getMissing, coverage, parseEliteSuffix };
 }
 
 export type IdRegistry = ReturnType<typeof createIdRegistry>;
